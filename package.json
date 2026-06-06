@@ -1,0 +1,35 @@
+{
+  "name": "open-world-code",
+  "displayName": "OpenWorldCode Explorer",
+  "description": "Explore a multi-project C# workspace as a navigable 3D world.",
+  "version": "0.1.0",
+  "publisher": "openworldcode",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Visualization", "Other"],
+  "main": "./dist/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      { "command": "openWorldCode.open", "title": "OpenWorldCode: Open", "category": "OpenWorldCode" },
+      { "command": "openWorldCode.index", "title": "OpenWorldCode: Re-index Workspace", "category": "OpenWorldCode" },
+      { "command": "openWorldCode.computeCallEdges", "title": "OpenWorldCode: Compute Call Edges (slow)", "category": "OpenWorldCode" }
+    ]
+  },
+  "scripts": {
+    "build": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "typecheck": "tsc --noEmit",
+    "vscode:prepublish": "node esbuild.js --production"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^4.4.1",
+    "three": "^0.160.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/three": "^0.160.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.20.2",
+    "typescript": "^5.4.5"
+  }
+}
